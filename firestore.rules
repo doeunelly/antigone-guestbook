@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['doeun0658@gmail.com'];   // ← 관리자 구글 계정으로 바꾸세요
+    }
+
+    match /notes/{id} {
+      allow read: if true;
+
+      // 관객은 글 쓰기(create)만 가능, 수정은 아무도 못 함
+      allow create: if request.resource.data.keys().hasAll(['to', 'nickname', 'text', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['to', 'actor', 'team', 'nickname', 'text', 'createdAt', 'demo'])
+        && request.resource.data.to is string && request.resource.data.to.size() <= 30
+        && request.resource.data.nickname is string && request.resource.data.nickname.size() <= 30
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 200
+        && request.resource.data.createdAt is number
+        && (!('actor' in request.resource.data) || (request.resource.data.actor is string && request.resource.data.actor.size() <= 30))
+        && (!('team' in request.resource.data) || (request.resource.data.team is string && request.resource.data.team.size() <= 10))
+        && (!('demo' in request.resource.data) || isAdmin());
+
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+  }
+}
