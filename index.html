@@ -349,6 +349,7 @@ body.is-admin .cv-card:hover .del { display: block; }
   <div id="stage"></div>
   <div class="s-controls">
     <a class="btn" href="#write">글쓰기 화면</a>
+    <button class="btn" id="admExport" type="button" hidden>메시지 내려받기</button>
     <button class="btn" id="admDemo" type="button" hidden>데모 8개</button>
     <button class="btn" id="admDemoClear" type="button" hidden>데모 지우기</button>
     <button class="btn danger" id="admClear" type="button" hidden>전체 초기화</button>
@@ -723,6 +724,30 @@ body.is-admin .cv-card:hover .del { display: block; }
     var id = e.target.dataset && e.target.dataset.id;
     if (id && S.db && S.isAdmin) delMany([id]);
   });
+  $('admExport').addEventListener('click', async function () {
+    var b = $('admExport');
+    if (!S.db || !S.isAdmin) return;
+    b.disabled = true; b.textContent = '불러오는 중…';
+    try {
+      var snap = await S.db.collection('notes').orderBy('createdAt', 'asc').get();
+      var rows = [];
+      snap.forEach(function (d) {
+        var v = d.data();
+        if (v.demo) return;
+        rows.push({ to: v.to || '', actor: v.actor || '', team: v.team || '', nickname: v.nickname || '', text: v.text || '', createdAt: v.createdAt || 0 });
+      });
+      var blob = new Blob([JSON.stringify(rows, null, 1)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      var t = new Date(), z = function (n) { return String(n).padStart(2, '0'); };
+      a.download = 'messages_' + t.getFullYear() + z(t.getMonth() + 1) + z(t.getDate()) + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      b.textContent = rows.length + '개 내려받음';
+    } catch (e) {
+      b.textContent = '실패: ' + (e && e.code ? e.code : '오류');
+    }
+    setTimeout(function () { b.disabled = false; b.textContent = '메시지 내려받기'; }, 3000);
+  });
   $('admClear').addEventListener('click', function () {
     var b = $('admClear');
     if (clearArmed) {
@@ -782,7 +807,7 @@ body.is-admin .cv-card:hover .del { display: block; }
       try { S.canWrite = await user.can('data.write'); } catch (e) {}
     }
     document.body.classList.toggle('is-admin', S.isAdmin);
-    ['admDemo', 'admDemoClear', 'admClear'].forEach(function (id) { $(id).hidden = !S.isAdmin; });
+    ['admExport', 'admDemo', 'admDemoClear', 'admClear'].forEach(function (id) { $(id).hidden = !S.isAdmin; });
     updateInput();
     /* 요금 절약: 글 목록은 스크린 화면에서만 읽어요. 관객 휴대폰은 글쓰기만 하고 목록은 읽지 않아요. */
     var listening = false;
