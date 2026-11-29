@@ -19,7 +19,18 @@
   /* 주소 뒤에 ?admin 을 붙여 열면 관리자 구글 로그인이 시작돼요. */
   if (fb && /[?&]admin(=|&|$)/.test(location.search)) {
     authReady.then(function (u) {
-      if (!u) { try { fb.auth().signInWithRedirect(new fb.auth.GoogleAuthProvider()); } catch (e) {} }
+      if (!u) {
+        /* 팝업은 버튼을 직접 눌러야 열려서, 로그인 버튼을 화면에 띄워요. */
+        var b = document.createElement('button');
+        b.textContent = '관리자 구글 로그인';
+        b.style.cssText = 'position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:99999;padding:16px 28px;font-size:18px;font-weight:700;border:0;border-radius:12px;background:#fff;color:#111;cursor:pointer;box-shadow:0 4px 24px rgba(0,0,0,.5)';
+        b.onclick = function () {
+          fb.auth().signInWithPopup(new fb.auth.GoogleAuthProvider())
+            .then(function () { location.reload(); })
+            .catch(function (e) { alert('로그인 실패: ' + (e && e.code ? e.code : e)); });
+        };
+        document.body.appendChild(b);
+      }
     });
   }
 
