@@ -79,6 +79,8 @@ body {
   display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end;
   gap: clamp(14px, 3vw, 44px); margin: clamp(22px, 5vh, 48px) auto auto; width: min(1100px, 100%);
 }
+.staff-h { flex: 0 0 100%; text-align: center; margin: clamp(18px, 4vh, 36px) 0 0; font-family: 'Noto Serif KR', Georgia, serif; font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: 0.12em; color: #f3efe6; }
+.staff-s { flex: 0 0 100%; margin: -6px 0 clamp(6px, 2vh, 18px); text-align: center; color: var(--muted); font-size: 1rem; word-break: keep-all; }
 .pick {
   appearance: none; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer;
   width: clamp(84px, 14vw, 172px); text-align: center;
@@ -257,7 +259,7 @@ button.cardbtn:focus-visible .idc2, button.cardbtn:focus-visible .idc { box-shad
 .i2-team { display: inline-block; padding: 0 0.45em; margin-right: 0.05em; background: var(--pink-bright, #e8348c); color: #fff; border-radius: 50%; font-weight: 900; }
 .i2-no { display: grid; text-align: right; font-size: 2.1cqw; font-weight: 700; letter-spacing: 0.03em; line-height: 1.35; color: #000; white-space: nowrap; }
 .i2-main { flex: 1; min-height: 0; display: flex; gap: 4.5cqw; align-items: stretch; }
-.i2-photo { display: block; width: 26cqw; max-width: 26cqw; height: auto; aspect-ratio: 941 / 1380; object-fit: cover; flex: none; align-self: flex-start; border: 1px solid #000; background: #ddd; }
+.i2-photo { display: block; width: 23.5cqw; max-width: 23.5cqw; height: auto; aspect-ratio: 941 / 1380; object-fit: cover; flex: none; align-self: flex-start; border: 1px solid #000; background: #ddd; }
 .i2-rows { margin: 0; flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
 .i2-row { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; padding: 0.6cqw 0 1.4cqw; border-bottom: 1px dotted #000; }
 .i2-row dt { font-size: 2.7cqw; font-weight: 500; color: #000; white-space: nowrap; }
@@ -381,7 +383,23 @@ body.is-admin .cv-card:hover .del { display: block; }
     ismene: [{ n: '김은경', team: '북극', p: '02' }, { n: '김재아', team: '곰', p: '03' }],
     nurse: [{ n: '사성경', team: '', p: '06' }],
     chorusleader: [{ n: '유일환', team: '', p: '10' }],
-    chorus: [{ n: '김연서', team: '', p: '01' }, { n: '김지수', team: '', p: '05' }, { n: '이다은', team: '', p: '11' }, { n: '이윤재', team: '', p: '13' }, { n: '장주익', team: '', p: '15' }]
+    chorus: [{ n: '김연서', team: '', p: '01' }, { n: '김지수', team: '', p: '05' }, { n: '이다은', team: '', p: '11' }, { n: '이윤재', team: '', p: '13' }, { n: '장주익', team: '', p: '15' }],
+    /* 스태프: job=역할, photo:false 이면 사진 대신 실루엣이 들어가요. 사진을 추가하려면 photos/p번호.jpg 를 올리고 photo 를 지우세요. */
+    staff: [
+      { n: '정승호', job: '지도교수', p: '17' }, { n: '손정민', job: '기획', p: '18' }, { n: '김도은', job: '기획', p: '19' },
+      { n: '이담', job: '기획', p: '20' }, { n: '정우용', job: '기획', p: '21' }, { n: '최주경', job: '기획', p: '22' },
+      { n: '이태경', job: '연출', p: '23' }, { n: '강소영', job: '조연출', p: '24' }, { n: '윤이랑', job: '조연출', p: '25' },
+      { n: '양정원', job: '드라마터그', p: '26', photo: false }, { n: '정가은', job: '드라마터그', p: '27', photo: false },
+      { n: '박지원', job: '무대감독', p: '28' },
+      { n: '손성령', job: '무대', p: '29', photo: false }, { n: '김혜주', job: '무대', p: '30', photo: false }, { n: '조시완', job: '무대', p: '31', photo: false },
+      { n: '오동욱', job: '조명', p: '32', photo: false }, { n: '최유안', job: '조명', p: '33', photo: false },
+      { n: '강승헌', job: '음향', p: '34', photo: false }, { n: '윤재명', job: '음향', p: '35', photo: false },
+      { n: '박지우', job: '무대영상', p: '36', photo: false },
+      { n: '곽원영', job: '의상', p: '37' }, { n: '이상민', job: '의상', p: '38', photo: false },
+      { n: '황나루', job: '소품', p: '39', photo: false }, { n: '차규진', job: '소품', p: '40' },
+      { n: '장이연', job: '분장', p: '41', photo: false }, { n: '강소정', job: '분장', p: '42', photo: false },
+      { n: '추승현', job: '디자인', p: '43', photo: false }, { n: '정해원', job: '사진', p: '44', photo: false }
+    ]
   };
   var CHARS = [
     { id: 'creon', name: '크레온', pink: true },
@@ -391,10 +409,14 @@ body.is-admin .cv-card:hover .del { display: block; }
     { id: 'ismene', name: '이스메네', pink: true },
     { id: 'nurse', name: '유모', pink: false },
     { id: 'chorusleader', name: '코러스장', pink: true },
-    { id: 'chorus', name: '코러스', pink: false }
+    { id: 'chorus', name: '코러스', pink: false },
+    { id: 'staff', name: '스태프', pink: false }
   ];
   var ALL = [];
-  CHARS.forEach(function (c) { CAST[c.id].forEach(function (a) { a.cid = c.id; a.role = c.name; ALL.push(a); }); });
+  CHARS.forEach(function (c) { CAST[c.id].forEach(function (a) { a.cid = c.id; a.role = a.job || c.name; ALL.push(a); }); });
+  /* 사진이 없는 스태프는 크림색 실루엣 이미지가 들어가요 */
+  var SIL_SRC = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 33.4 250 366.6" preserveAspectRatio="xMidYMax slice"><rect x="0" y="0" width="250" height="400" fill="#1c1418"/><path d="HAEMON_PATH" fill="#f3efe6"/></svg>');
+  function photoSrc(a) { return a.photo === false ? SIL_SRC : 'photos/p' + a.p + '.jpg'; }
   function teamLabel(a) { return a.team ? '팀 ' + a.team : '북극곰'; }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function idCard(a, cls, msg) {
@@ -407,7 +429,7 @@ body.is-admin .cv-card:hover .del { display: block; }
     var no = el('span', 'i2-no'); no.append(el('span', '', 'IDENTIFICATION CARD'), el('span', '', 'NO. 2026-' + a.p));
     head.append(title, no);
     var main = el('div', 'i2-main');
-    var im = el('img', 'i2-photo'); im.src = 'photos/p' + a.p + '.jpg'; im.alt = a.n; im.decoding = 'async';
+    var im = el('img', 'i2-photo'); im.src = photoSrc(a); im.alt = a.n; im.decoding = 'async';
     var rows = msg ? el('div', 'i2-rows i2-msg') : el('dl', 'i2-rows');
     if (msg) {
       var wr = el('div', 'i2-wr'); wr.append(el('span', 'i2-wl', '작성자 / Writer'), el('span', 'i2-wn', msg.nickname || '익명의 관객'));
@@ -425,7 +447,7 @@ body.is-admin .cv-card:hover .del { display: block; }
     var hole = document.createElement('i'); hole.className = 'idc-hole';
     var top = document.createElement('div'); top.className = 'idc-top'; top.textContent = 'ANTIGONE · CAST';
     var body = document.createElement('div'); body.className = 'idc-body';
-    var im = document.createElement('img'); im.className = 'idc-photo'; im.src = 'photos/p' + a.p + '.jpg'; im.alt = a.n; im.decoding = 'async';
+    var im = document.createElement('img'); im.className = 'idc-photo'; im.src = photoSrc(a); im.alt = a.n; im.decoding = 'async';
     var info = document.createElement('div'); info.className = 'idc-info';
     var r = document.createElement('div'); r.className = 'idc-role'; r.textContent = a.role;
     var nm = document.createElement('div'); nm.className = 'idc-name'; nm.textContent = a.n;
@@ -439,6 +461,7 @@ body.is-admin .cv-card:hover .del { display: block; }
   /* 일러스트에서 따온 인물 실루엣: d=윤곽, detail=안쪽 선, hole=줄을 거는 구멍, rect=몸통의 글 쓰는 자리 */
   var FIGS = {"creon":{"w":250,"h":400,"d":"M77.8 31.2 L77.2 32.0 L81.0 81.0 L81.8 82.0 L94.5 82.5 L97.0 84.5 L98.0 86.8 L98.0 88.8 L97.0 91.0 L94.2 94.5 L90.2 102.0 L86.5 113.8 L85.2 123.8 L85.8 140.0 L84.5 144.5 L79.5 186.2 L79.8 192.2 L90.8 223.5 L90.8 226.0 L89.8 228.2 L87.2 230.5 L65.8 242.0 L63.2 244.8 L56.5 255.5 L53.0 259.0 L23.0 275.8 L19.8 278.2 L17.8 281.8 L10.5 303.2 L9.2 309.8 L11.0 377.2 L11.0 399.8 L239.5 399.8 L239.5 375.5 L241.0 308.8 L232.2 281.8 L230.2 278.2 L227.0 275.8 L196.0 258.2 L192.8 254.5 L187.2 245.5 L184.2 242.0 L162.8 230.5 L160.2 228.2 L159.5 226.5 L159.5 222.8 L170.8 190.8 L171.0 187.8 L166.0 146.0 L164.5 140.8 L165.2 125.2 L164.0 115.2 L159.8 102.0 L155.8 94.5 L152.5 90.0 L152.2 86.2 L153.0 84.5 L156.2 82.2 L168.5 82.0 L169.2 81.0 L173.0 31.2 L172.5 31.0 L157.5 51.2 L154.2 53.5 L150.2 53.2 L147.2 50.5 L137.2 25.0 L136.2 25.8 L129.8 43.0 L126.5 45.2 L122.8 45.0 L120.2 43.0 L113.8 25.8 L112.8 25.0 L103.0 50.0 L101.0 52.5 L99.0 53.5 L95.0 53.2 L92.5 51.2Z","detail":"","hole":[125,65],"rect":[25,284,225,390]},"guard":{"w":250,"h":400,"d":"M123.8 24.5 L122.8 25.8 L119.5 47.8 L118.2 50.8 L115.2 53.0 L108.8 54.8 L100.8 58.5 L91.8 65.2 L85.2 73.0 L81.8 79.0 L79.0 86.0 L78.0 91.5 L77.0 93.8 L74.5 95.8 L68.2 96.2 L67.5 97.0 L71.0 109.5 L74.5 111.0 L75.8 112.2 L76.8 114.5 L75.2 159.2 L77.2 160.2 L88.0 160.2 L90.0 161.2 L92.0 164.0 L96.2 174.8 L100.8 181.0 L101.8 183.2 L101.5 186.2 L99.5 189.0 L97.5 190.0 L92.8 191.0 L91.0 193.5 L88.8 223.8 L87.8 228.0 L83.8 232.2 L63.8 242.8 L61.2 245.8 L59.8 254.5 L59.0 256.0 L56.2 258.2 L51.8 258.2 L44.2 252.2 L40.0 250.5 L36.2 249.8 L26.8 250.0 L19.5 252.2 L13.5 255.8 L8.5 261.0 L6.0 266.2 L5.8 274.0 L7.2 277.8 L11.8 282.5 L16.8 285.2 L18.2 286.8 L19.2 289.0 L19.2 291.5 L14.5 305.2 L13.2 312.0 L15.0 377.5 L15.0 399.8 L235.5 399.8 L235.5 376.0 L237.0 310.8 L231.0 292.2 L231.0 288.5 L231.8 286.8 L233.2 285.2 L239.2 281.8 L242.8 277.8 L244.8 272.5 L244.5 267.8 L242.0 261.8 L236.8 256.0 L228.8 251.5 L223.2 250.0 L213.8 249.8 L210.0 250.5 L204.5 253.0 L198.2 258.2 L193.8 258.2 L191.2 256.2 L190.5 254.8 L189.0 246.2 L186.2 242.8 L166.2 232.2 L163.0 229.2 L162.2 227.8 L159.5 195.0 L158.8 192.8 L157.5 191.2 L155.5 190.2 L151.8 189.8 L149.2 187.8 L148.5 186.0 L148.5 182.8 L153.8 174.8 L158.0 164.0 L160.0 161.2 L162.0 160.2 L174.2 160.0 L175.0 159.2 L173.8 114.0 L175.8 111.0 L179.0 109.5 L182.5 98.2 L182.5 96.5 L176.5 96.0 L173.2 93.8 L168.2 79.0 L164.8 73.0 L159.0 65.8 L158.8 60.2 L151.2 29.0 L150.2 28.0 L127.2 24.5Z","detail":"","hole":[137,45],"rect":[27,284,223,390]},"antigone":{"w":250,"h":400,"d":"M116.2 55.2 L111.2 57.5 L108.0 59.8 L103.5 65.0 L101.5 69.8 L101.5 79.2 L100.5 81.5 L91.2 88.8 L85.8 95.0 L83.5 98.5 L80.8 104.8 L79.2 112.8 L79.5 121.5 L81.8 130.2 L83.5 176.8 L88.0 176.8 L90.0 177.8 L97.2 187.0 L100.0 189.8 L106.5 194.0 L108.5 196.8 L108.8 199.8 L107.2 202.5 L106.5 205.5 L104.5 224.0 L103.5 226.8 L101.2 229.2 L81.8 239.5 L79.0 241.8 L78.2 243.2 L78.2 246.8 L80.0 253.8 L80.0 256.0 L79.0 258.2 L77.2 260.0 L47.5 276.8 L45.0 279.2 L43.2 283.0 L36.5 303.2 L35.2 309.8 L37.0 377.2 L37.0 399.8 L213.5 399.8 L213.5 375.5 L215.0 322.8 L214.8 307.5 L206.8 283.0 L205.0 279.2 L201.0 275.8 L192.0 270.8 L189.8 268.0 L177.5 211.5 L165.5 183.2 L165.5 179.2 L167.0 176.5 L167.5 173.2 L168.8 128.5 L170.8 121.8 L171.2 117.5 L171.0 112.0 L169.8 106.2 L166.5 98.5 L162.8 93.0 L156.8 87.0 L149.8 81.8 L149.0 80.0 L149.2 73.0 L148.2 68.8 L145.5 63.5 L142.0 59.8 L135.8 56.0 L130.8 54.5 L120.8 54.2Z","detail":"","hole":[125,75],"rect":[51,284,199,390]},"haemon":{"w":250,"h":400,"d":"M149.8 53.8 L147.0 53.0 L139.5 53.0 L135.0 54.0 L130.2 56.0 L117.5 56.5 L112.5 57.5 L105.2 60.0 L95.0 66.0 L88.2 72.5 L84.2 78.0 L80.8 85.0 L79.0 91.0 L78.2 96.8 L77.2 145.5 L78.2 146.5 L84.2 149.0 L89.5 149.8 L92.0 151.8 L95.2 162.8 L97.5 167.8 L102.8 175.5 L108.8 181.2 L109.8 183.5 L109.8 185.5 L108.8 187.8 L107.2 189.2 L102.8 191.0 L101.0 193.5 L98.8 221.8 L97.0 227.2 L93.8 230.2 L72.2 241.8 L69.2 246.5 L65.5 256.0 L62.5 259.2 L33.0 275.8 L29.8 278.2 L27.8 281.8 L20.5 303.2 L19.2 309.8 L21.0 377.2 L21.0 399.8 L229.5 399.8 L229.5 375.5 L231.0 308.8 L222.2 281.8 L220.2 278.2 L217.0 275.8 L187.5 259.2 L184.5 256.0 L180.8 246.5 L177.8 241.8 L156.2 230.2 L153.0 227.2 L151.8 223.5 L149.5 195.0 L148.2 192.0 L147.2 191.0 L142.8 189.2 L140.8 186.2 L140.8 183.0 L141.5 181.2 L147.2 175.5 L152.5 167.8 L155.2 161.5 L158.2 151.8 L160.8 149.8 L164.2 149.5 L172.5 146.0 L173.2 144.5 L172.2 98.2 L170.8 89.2 L168.5 83.2 L163.8 75.0 L155.0 65.8 L154.2 64.0 L154.2 58.8 L153.8 57.2 L151.5 54.8Z","detail":"","hole":[125,74],"rect":[35,284,215,390]},"ismene":{"w":250,"h":400,"d":"M182.8 49.0 L181.2 49.2 L167.5 59.8 L165.2 60.8 L157.2 60.2 L155.5 61.0 L151.2 60.8 L136.5 51.0 L135.5 51.2 L134.5 53.8 L133.2 55.0 L131.2 56.0 L115.8 56.8 L106.8 59.2 L99.0 63.0 L92.0 68.0 L84.8 76.0 L80.2 84.0 L78.2 90.0 L77.2 96.8 L77.8 109.8 L63.2 169.2 L59.5 240.0 L59.8 247.8 L62.0 249.2 L71.2 253.0 L73.2 255.8 L73.5 258.8 L72.5 261.0 L71.0 262.5 L48.2 275.0 L43.8 278.2 L41.2 283.0 L34.0 305.0 L33.2 313.8 L35.0 377.2 L35.0 399.8 L215.5 399.8 L215.5 375.5 L217.0 322.8 L217.0 308.8 L208.8 283.0 L206.2 278.2 L201.8 275.0 L179.0 262.5 L177.5 261.0 L176.8 259.2 L176.8 256.0 L178.8 253.0 L189.0 248.8 L190.2 247.8 L191.0 246.0 L187.2 170.8 L172.8 111.2 L173.0 95.8 L171.5 88.8 L169.0 82.5 L169.0 79.2 L169.8 77.5 L173.0 75.2 L176.8 75.5 L183.5 79.2 L184.8 79.2 L185.0 78.8 L183.5 51.0Z","detail":"","hole":[138,69],"rect":[49,284,201,390]},"nurse":{"w":250,"h":400,"d":"M63.2 57.0 L59.5 82.8 L60.0 83.2 L64.0 83.0 L66.0 84.0 L67.2 85.2 L68.2 87.5 L68.0 92.2 L76.8 96.2 L78.8 98.0 L79.5 99.5 L79.2 113.8 L81.0 148.0 L82.0 149.0 L85.5 149.2 L88.2 151.5 L96.0 172.5 L99.0 177.8 L102.0 181.5 L103.0 183.8 L103.0 185.8 L102.0 188.0 L100.8 189.2 L96.8 190.8 L95.2 192.2 L92.5 216.0 L91.5 218.8 L89.0 221.5 L66.8 233.0 L63.5 233.0 L58.0 231.0 L53.8 231.5 L13.2 271.8 L12.2 273.5 L12.5 275.2 L15.0 278.5 L15.2 281.5 L10.2 296.0 L9.2 301.2 L11.0 375.8 L11.0 399.8 L239.5 399.8 L239.5 374.0 L241.2 302.8 L240.2 297.5 L235.0 282.2 L235.0 278.8 L235.8 277.0 L237.8 275.0 L237.8 273.2 L196.2 231.5 L192.0 231.0 L186.5 233.0 L182.5 232.8 L161.0 221.5 L158.5 218.8 L157.8 216.5 L156.2 202.0 L156.2 196.5 L157.0 194.8 L160.2 192.5 L163.2 192.5 L167.2 194.5 L173.0 196.0 L178.8 195.8 L182.8 194.5 L186.5 192.5 L191.5 187.5 L194.0 182.5 L195.2 177.2 L194.5 171.0 L191.5 164.5 L188.0 160.8 L183.0 157.0 L180.0 151.2 L176.8 148.2 L171.8 145.8 L169.8 142.8 L171.2 112.2 L171.0 104.8 L168.8 94.2 L164.2 83.8 L160.5 78.0 L152.8 70.0 L145.2 65.0 L136.5 61.5 L129.2 60.2 L120.8 60.2 L113.5 61.5 L106.8 64.0 L101.8 66.8 L93.2 73.8 L89.0 74.2 L87.0 73.2 L84.2 69.5 L64.8 57.0Z","detail":"","hole":[110,79],"rect":[22,284,228,390]},"chorus1":{"w":250,"h":400,"d":"M113.8 78.0 L108.0 80.8 L103.2 84.2 L98.8 88.8 L94.2 94.5 L88.8 105.8 L85.8 117.0 L83.8 119.2 L80.8 120.5 L77.8 123.2 L76.0 126.5 L74.5 132.2 L74.2 141.8 L75.5 148.2 L77.8 152.8 L82.8 157.2 L83.8 159.5 L81.5 192.0 L81.5 199.2 L90.8 227.0 L90.5 230.0 L88.2 233.0 L71.2 241.8 L68.5 244.0 L67.2 247.2 L67.0 256.8 L66.0 259.2 L64.0 261.5 L36.2 277.0 L31.8 280.2 L29.2 285.0 L22.0 307.0 L21.2 315.2 L23.0 377.5 L23.0 399.8 L227.5 399.8 L227.5 376.0 L229.0 310.8 L220.8 285.0 L219.0 281.2 L216.5 278.8 L186.0 261.5 L183.5 258.0 L183.2 248.8 L181.5 244.0 L178.8 241.8 L161.8 233.0 L160.2 231.5 L159.5 229.8 L159.5 226.2 L169.0 197.8 L166.8 158.8 L167.5 157.0 L172.2 152.8 L175.0 146.8 L176.2 140.2 L176.2 135.8 L174.8 128.5 L172.2 123.2 L170.0 121.0 L167.0 119.8 L164.8 117.8 L161.2 105.8 L157.5 97.5 L152.8 90.5 L147.0 84.5 L142.0 80.8 L132.2 76.8 L121.2 76.2Z","detail":"","hole":[125,96],"rect":[38,284,212,390]},"chorus2":{"w":250,"h":400,"d":"M108.5 60.5 L101.2 63.5 L92.2 69.5 L81.8 80.5 L76.8 87.8 L72.8 96.2 L69.5 107.0 L67.8 116.5 L67.8 126.2 L68.8 130.0 L70.0 132.0 L71.8 133.5 L74.5 133.8 L78.5 131.8 L81.5 131.8 L84.8 134.0 L85.8 136.2 L87.2 144.5 L87.2 188.8 L89.2 191.5 L93.5 194.0 L95.5 196.0 L96.5 198.2 L94.2 226.5 L93.0 229.2 L90.5 231.8 L71.2 241.8 L68.5 244.0 L67.2 247.2 L67.0 256.8 L66.0 259.2 L64.0 261.5 L35.0 277.8 L31.8 280.2 L29.8 283.8 L22.5 305.2 L21.2 312.0 L23.0 377.5 L23.0 399.8 L227.5 399.8 L227.5 376.0 L229.0 310.8 L220.2 283.8 L218.2 280.2 L215.0 277.8 L186.0 261.5 L183.5 258.0 L183.2 248.8 L181.5 244.0 L178.8 241.8 L160.2 232.2 L157.0 229.2 L156.0 227.0 L154.0 197.5 L154.8 195.8 L156.5 194.0 L162.2 190.0 L163.2 187.5 L163.0 144.0 L164.8 136.2 L165.2 125.8 L166.0 124.0 L168.5 122.0 L172.2 121.8 L176.8 123.0 L178.5 122.2 L180.5 119.5 L181.2 117.2 L181.5 112.8 L177.8 98.0 L173.0 87.8 L167.2 79.5 L158.5 70.2 L148.5 63.5 L139.0 59.8 L129.5 58.2 L114.8 58.8Z","detail":"","hole":[125,77],"rect":[38,284,212,390]},"chorus3":{"w":250,"h":400,"d":"M108.0 45.2 L102.2 48.0 L95.2 52.8 L85.0 63.0 L80.8 69.0 L77.0 75.8 L74.0 83.0 L71.5 91.2 L69.8 101.5 L68.8 114.8 L49.8 227.8 L49.8 231.0 L51.0 233.0 L61.5 239.0 L63.0 240.5 L64.0 242.8 L63.2 247.0 L59.5 256.0 L56.5 259.2 L28.2 275.0 L23.8 278.2 L21.2 283.0 L14.0 305.0 L13.2 313.8 L15.0 377.2 L15.0 399.8 L235.5 399.8 L235.5 375.5 L237.0 322.8 L237.0 308.8 L236.0 304.8 L228.8 283.0 L226.2 278.2 L221.8 275.0 L193.5 259.2 L190.5 256.0 L186.2 245.5 L186.2 242.2 L187.0 240.5 L188.5 239.0 L199.0 233.0 L200.5 230.5 L200.5 227.8 L181.8 116.5 L180.0 97.8 L178.5 90.8 L176.0 83.0 L171.8 73.2 L165.0 63.0 L157.5 55.0 L148.2 48.2 L137.5 43.8 L128.8 42.2 L118.2 42.5Z","detail":"","hole":[125,62],"rect":[29,284,221,390]},"chorus4":{"w":250,"h":400,"d":"M110.5 48.0 L104.5 50.2 L97.8 54.0 L94.5 56.5 L89.5 61.8 L84.8 70.0 L83.5 75.0 L83.2 81.5 L82.2 83.8 L81.0 85.0 L79.0 86.0 L65.0 87.5 L51.8 90.0 L43.5 93.0 L41.2 95.5 L41.2 96.5 L42.8 98.5 L49.0 101.2 L65.0 104.5 L86.0 106.8 L89.2 109.0 L90.2 111.2 L90.2 113.2 L87.5 122.2 L86.2 131.8 L86.2 140.2 L87.2 148.5 L89.2 156.2 L92.0 162.5 L95.0 171.8 L97.8 177.0 L102.5 183.0 L103.2 185.0 L103.2 187.2 L102.2 189.5 L99.0 193.5 L96.8 223.8 L95.0 229.2 L91.8 232.2 L76.0 240.2 L71.0 243.5 L69.8 246.8 L70.5 257.2 L69.2 260.0 L67.2 262.0 L37.5 278.8 L35.0 281.2 L33.2 285.0 L26.5 305.2 L25.2 312.0 L27.0 377.5 L27.0 399.8 L223.5 399.8 L223.5 376.0 L225.0 310.8 L216.8 285.0 L215.0 281.2 L212.5 278.8 L182.8 262.0 L180.8 260.0 L180.0 258.2 L180.5 246.8 L179.0 243.5 L174.0 240.2 L158.2 232.2 L155.0 229.2 L153.8 225.2 L151.5 195.0 L150.8 192.8 L147.5 189.5 L146.8 187.8 L146.8 184.8 L147.5 183.0 L151.8 177.8 L155.0 171.8 L158.0 162.5 L160.2 157.8 L163.2 147.0 L164.2 138.8 L164.2 133.2 L163.0 123.8 L160.0 114.0 L160.0 110.8 L160.8 109.0 L164.0 106.8 L186.8 104.2 L200.0 101.5 L207.2 98.5 L208.2 97.5 L208.8 95.5 L206.5 93.0 L200.0 90.5 L186.8 87.8 L171.2 86.0 L169.2 85.0 L167.2 82.0 L167.0 76.5 L165.2 70.0 L161.2 62.8 L154.2 55.5 L145.5 50.2 L138.5 47.8 L130.2 46.2 L119.8 46.2Z","detail":"","hole":[125,66],"rect":[42,284,208,390]},"eurydice":{"w":250,"h":400,"d":"M125.0 35.0 L123.5 37.2 L119.0 48.0 L117.2 50.0 L115.5 51.0 L111.0 52.0 L107.5 51.2 L105.5 49.5 L101.8 43.2 L100.8 43.5 L98.2 55.8 L97.0 58.8 L89.2 65.8 L83.5 73.0 L78.0 83.0 L75.5 90.2 L73.2 104.2 L65.5 221.5 L67.2 224.0 L75.8 231.2 L76.8 233.5 L76.8 235.5 L75.8 237.8 L71.5 241.0 L70.0 243.2 L69.8 247.0 L70.5 255.2 L69.2 258.0 L65.8 261.0 L39.0 275.8 L35.0 279.2 L33.2 283.0 L25.5 307.2 L25.2 313.8 L27.0 377.2 L27.0 399.8 L223.5 399.8 L223.5 375.5 L225.0 322.8 L225.0 308.8 L224.0 304.8 L216.8 283.0 L215.0 279.2 L211.0 275.8 L184.2 261.0 L180.8 258.0 L180.0 256.2 L180.5 244.8 L179.0 241.5 L176.0 239.5 L174.2 237.8 L173.5 236.0 L173.5 233.0 L174.2 231.2 L182.8 224.0 L185.0 220.5 L177.0 102.5 L175.0 91.8 L172.0 83.0 L167.5 74.5 L160.8 65.8 L153.0 58.8 L152.2 57.2 L149.2 43.2 L148.0 43.5 L144.5 49.5 L142.5 51.2 L138.8 52.0 L134.5 51.0 L132.8 50.0 L131.0 48.0 L126.5 37.2Z","detail":"","hole":[125,61],"rect":[41,284,209,390]},"chorusleader":{"w":250,"h":400,"d":"M113.8 78.0 L108.0 80.8 L103.2 84.2 L98.8 88.8 L94.2 94.5 L88.8 105.8 L85.8 117.0 L83.8 119.2 L80.8 120.5 L77.8 123.2 L76.0 126.5 L74.5 132.2 L74.2 141.8 L75.5 148.2 L77.8 152.8 L82.8 157.2 L83.8 159.5 L81.5 192.0 L81.5 199.2 L90.8 227.0 L90.5 230.0 L88.2 233.0 L71.2 241.8 L68.5 244.0 L67.2 247.2 L67.0 256.8 L66.0 259.2 L64.0 261.5 L36.2 277.0 L31.8 280.2 L29.2 285.0 L22.0 307.0 L21.2 315.2 L23.0 377.5 L23.0 399.8 L227.5 399.8 L227.5 376.0 L229.0 310.8 L220.8 285.0 L219.0 281.2 L216.5 278.8 L186.0 261.5 L183.5 258.0 L183.2 248.8 L181.5 244.0 L178.8 241.8 L161.8 233.0 L160.2 231.5 L159.5 229.8 L159.5 226.2 L169.0 197.8 L166.8 158.8 L167.5 157.0 L172.2 152.8 L175.0 146.8 L176.2 140.2 L176.2 135.8 L174.8 128.5 L172.2 123.2 L170.0 121.0 L167.0 119.8 L164.8 117.8 L161.2 105.8 L157.5 97.5 L152.8 90.5 L147.0 84.5 L142.0 80.8 L132.2 76.8 L121.2 76.2Z","detail":"","hole":[125,96],"rect":[38,284,212,390]},"chorus":{"w":250,"h":400,"d":"M108.5 60.5 L101.2 63.5 L92.2 69.5 L81.8 80.5 L76.8 87.8 L72.8 96.2 L69.5 107.0 L67.8 116.5 L67.8 126.2 L68.8 130.0 L70.0 132.0 L71.8 133.5 L74.5 133.8 L78.5 131.8 L81.5 131.8 L84.8 134.0 L85.8 136.2 L87.2 144.5 L87.2 188.8 L89.2 191.5 L93.5 194.0 L95.5 196.0 L96.5 198.2 L94.2 226.5 L93.0 229.2 L90.5 231.8 L71.2 241.8 L68.5 244.0 L67.2 247.2 L67.0 256.8 L66.0 259.2 L64.0 261.5 L35.0 277.8 L31.8 280.2 L29.8 283.8 L22.5 305.2 L21.2 312.0 L23.0 377.5 L23.0 399.8 L227.5 399.8 L227.5 376.0 L229.0 310.8 L220.2 283.8 L218.2 280.2 L215.0 277.8 L186.0 261.5 L183.5 258.0 L183.2 248.8 L181.5 244.0 L178.8 241.8 L160.2 232.2 L157.0 229.2 L156.0 227.0 L154.0 197.5 L154.8 195.8 L156.5 194.0 L162.2 190.0 L163.2 187.5 L163.0 144.0 L164.8 136.2 L165.2 125.8 L166.0 124.0 L168.5 122.0 L172.2 121.8 L176.8 123.0 L178.5 122.2 L180.5 119.5 L181.2 117.2 L181.5 112.8 L177.8 98.0 L173.0 87.8 L167.2 79.5 L158.5 70.2 L148.5 63.5 L139.0 59.8 L129.5 58.2 L114.8 58.8Z","detail":"","hole":[125,77],"rect":[38,284,212,390]}};
 
+  SIL_SRC = SIL_SRC.replace('HAEMON_PATH', encodeURIComponent(FIGS.haemon.d));
   var S = { db: null, isAdmin: false, canWrite: null, ready: false, conn: '' };
   var pool = new Map();
 
@@ -496,12 +519,13 @@ body.is-admin .cv-card:hover .del { display: block; }
   var curChar = null, curCast = null, cooling = false, sending = false, toastTimer;
   nick.maxLength = CONFIG.nickMax; text.maxLength = CONFIG.textMax;
 
-  var ORDER = ['creon', 'antigone', 'haemon', 'ismene', 'guard', 'nurse', 'chorusleader', 'chorus'];
-  ORDER.reduce(function (acc, id) { return acc.concat(ALL.filter(function (x) { return x.cid === id; })); }, []).forEach(function (a) {
+  var ORDER = ['creon', 'antigone', 'haemon', 'ismene', 'guard', 'nurse', 'chorusleader', 'chorus', 'staff'];
+  ORDER.reduce(function (acc, id) { return acc.concat(ALL.filter(function (x) { return x.cid === id; })); }, []).forEach(function (a, i, arr) {
+    if (a.cid === 'staff' && (i === 0 || arr[i - 1].cid !== 'staff')) { var sh = document.createElement('div'); sh.className = 'staff-h'; sh.textContent = 'STAFF'; picker.appendChild(sh); var ss = document.createElement('p'); ss.className = 'staff-s'; ss.textContent = '응원을 전하고 싶은 스태프의 사진을 눌러주세요.'; picker.appendChild(ss); }
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'ph'; b.dataset.id = a.p;
     b.setAttribute('aria-label', a.n + ' ' + a.role + (a.team ? ' 팀 ' + a.team : '') + '에게 방명록 남기기');
-    var im = document.createElement('img'); im.src = 'photos/p' + a.p + '.jpg'; im.alt = a.n; im.decoding = 'async'; im.loading = 'lazy';
+    var im = document.createElement('img'); im.src = photoSrc(a); im.alt = a.n; im.decoding = 'async'; im.loading = 'lazy';
     var nm = document.createElement('span'); nm.className = 'pn'; nm.textContent = a.n;
     var rl = document.createElement('span'); rl.className = 'pr'; rl.textContent = a.role + (a.team ? ' · ' + a.team : '');
     b.append(im, nm, rl); picker.appendChild(b);
@@ -513,6 +537,7 @@ body.is-admin .cv-card:hover .del { display: block; }
     var a = null; ALL.forEach(function (x) { if (x.p === pid) a = x; });
     if (!a) return;
     curCast = a; curChar = charOf(a.cid);
+    $('cTitle').textContent = a.cid === 'staff' ? '스태프에게 한마디' : '배우에게 한마디';
     var h = $('cIdc'); h.innerHTML = '';
     var card = idCard(a, '', { nickname: '', text: '' });
     var rows = card.querySelector('.i2-rows'); rows.innerHTML = '';
@@ -552,7 +577,7 @@ body.is-admin .cv-card:hover .del { display: block; }
       await S.db.collection('notes').add({ to: c.id, actor: a.n, team: a.team || '', nickname: n, text: t, createdAt: Date.now() });
       text.value = ''; nick.value = '';
       closeComposer();
-      toast(c.name + '(' + a.n + ')' + '에게 전달되었어요. 스크린을 봐 주세요!');
+      toast((a.job || c.name) + '(' + a.n + ')' + '에게 전달되었어요. 스크린을 봐 주세요!');
       var pb = picker.querySelector('[data-id="' + a.p + '"]');
       if (pb) { pb.classList.remove('wiggle'); void pb.offsetWidth; pb.classList.add('wiggle'); }
       cooling = true;
