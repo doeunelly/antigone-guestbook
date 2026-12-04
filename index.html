@@ -320,7 +320,7 @@ body.is-admin .cv-card:hover .del { display: block; }
   <div class="head">
     <svg class="wm-svg" viewBox="0 0 2058 430" role="img" aria-label="ANTIGONE"><use href="#ag-logo"/></svg>
     <p class="eyebrow">GUESTBOOK</p>
-    <p class="lead" id="lead">응원을 전하고 싶은 배우의 사진을 눌러주세요. 남겨주신 글은 앞의 스크린에 나타나고 공연 후 배우에게 ID카드 형태로 전달됩니다.</p>
+    <p class="lead" id="lead">응원을 전하고 싶은 배우의 사진을 눌러주세요. 남겨주신 글은 앞의 스크린에 나타나고 공연 후 배우에게 전달됩니다.</p>
     <div id="notice" class="notice" role="status" hidden style="margin-top:1rem"></div>
   </div>
   <div class="picker" id="picker"></div>
@@ -522,7 +522,7 @@ body.is-admin .cv-card:hover .del { display: block; }
 
   var ORDER = ['creon', 'antigone', 'haemon', 'ismene', 'guard', 'nurse', 'chorusleader', 'chorus', 'staff'];
   ORDER.reduce(function (acc, id) { return acc.concat(ALL.filter(function (x) { return x.cid === id; })); }, []).forEach(function (a, i, arr) {
-    if (a.cid === 'staff' && (i === 0 || arr[i - 1].cid !== 'staff')) { var sh = document.createElement('div'); sh.className = 'staff-h'; sh.textContent = 'STAFF'; picker.appendChild(sh); var ss = document.createElement('p'); ss.className = 'staff-s'; ss.textContent = '응원을 전하고 싶은 스태프의 사진을 눌러주세요.'; picker.appendChild(ss); }
+    if (a.cid === 'staff' && (i === 0 || arr[i - 1].cid !== 'staff')) { var sh = document.createElement('div'); sh.className = 'staff-h'; sh.textContent = 'STAFF'; picker.appendChild(sh); var ss = document.createElement('p'); ss.className = 'staff-s'; ss.textContent = '응원을 전하고 싶은 스태프의 사진을 눌러주세요. 남겨주신 글은 앞의 스크린에 나타나고 공연 후 스태프에게 전달됩니다.'; picker.appendChild(ss); }
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'ph'; b.dataset.id = a.p;
     b.setAttribute('aria-label', a.n + ' ' + a.role + (a.team ? ' 팀 ' + a.team : '') + '에게 방명록 남기기');
