@@ -290,6 +290,8 @@ body.is-admin .cv-card:hover .del { display: block; }
 .ff2 .sub { margin: 0 0 0.6rem; }
 .cnt { display: flex; justify-content: space-between; margin: 0 2px 14px; color: var(--muted); font-size: 0.8rem; }
 .cnt b { font-weight: 500; }
+@font-face { font-family: 'Bookk Gothic'; font-weight: 400 700; font-style: normal; font-display: swap; src: url('fonts/BookkGothic.woff2') format('woff2'), url('fonts/BookkGothic.ttf') format('truetype'), url('https://db.onlinewebfonts.com/t/a63c9e81cb5fd21fbbf4e5f8029ac6fe.ttf') format('truetype'); }
+.i2-inp { font-family: 'Bookk Gothic', var(--hand) !important; }
 .i2-inp { appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: #000; font-family: inherit; outline: none; border-radius: 0; padding: 0; margin: 0; min-width: 0; }
 .i2-inp::placeholder { color: #8d878d; }
 .i2-inp:focus { background: rgba(232, 52, 140, 0.08); }
@@ -373,7 +375,7 @@ body.is-admin .cv-card:hover .del { display: block; }
     nickMax: 10,
     textMax: 100,
     maxVisible: 60,   // 벨트에 동시에 올릴 수 있는 최대 장수
-    showMs: 5 * 60 * 1000   // 올라온 지 이 시간이 지나면 스크린에서 내려가요
+    showMs: 10 * 60 * 1000   // 올라온 지 이 시간이 지나면 스크린에서 내려가요
   };
   /* 배우 명단: p=사진 파일 번호, team 이 없으면 팀 구분 없이 출연 */
   var CAST = {
@@ -864,7 +866,7 @@ body.is-admin .cv-card:hover .del { display: block; }
     function listen() {
       if (listening) return; listening = true;
       var q = db.collection('notes');
-      if (!S.isAdmin) q = q.where('createdAt', '>', Date.now() - CONFIG.showMs);   // 스크린에는 5분 안의 글만 필요해요
+      if (!S.isAdmin) q = q.where('createdAt', '>', Date.now() - CONFIG.showMs);   // 스크린에는 10분 안의 글만 필요해요
       q.orderBy('createdAt', 'desc').limit(S.isAdmin ? 300 : 60).onSnapshot(function (snap) {
       var batch = [], wasReady = S.ready;
       snap.docChanges().forEach(function (ch) {
